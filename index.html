@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Клюй — магазин рибальських снастей</title>
+<meta name="claude:search" content="Інтернет-магазин рибальських снастей українською. Каталог для ловлі хижої риби (щука, судак, окунь, форель, харіус, сом, язь, голавль) і білої риби (короп, карась, плотва, лящ, густера) з фільтрами за видом риби та кошиком. Схожий на магазини типу Flagman.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#e9eff0;--ink:#12302a;--pine:#16372f;--amber:#f2a900;--red:#c8412b;--card:#fff;--line:#c9d6d8;--muted:#4d645f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1d1a;--ink:#e6f0ee;--pine:#0a1613;--card:#172a26;--line:#2b423d;--muted:#9bb3ae}}
+:root[data-theme="dark"]{--bg:#0f1d1a;--ink:#e6f0ee;--pine:#0a1613;--card:#172a26;--line:#2b423d;--muted:#9bb3ae}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;margin:0;line-height:1.1}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--pine);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pine);z-index:6}
+.logo{font:700 26px Oswald,sans-serif;letter-spacing:.5px}
+.logo span{color:var(--amber)}
+nav a{color:#cfe2de;text-decoration:none;font-weight:600}
+button{font:inherit;cursor:pointer}
+.cartbtn{background:var(--amber);color:#1b1500;border:0;border-radius:6px;padding:8px 14px;font-weight:700}
+.hero{background:var(--pine);color:#fff;padding:48px 20px 56px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(34px,7vw,68px);max-width:14ch}
+.hero p{max-width:46ch;color:#cfe2de;margin:14px 0 22px}
+.split{display:flex;gap:14px;flex-wrap:wrap}
+.split button{border:2px solid var(--amber);background:transparent;color:#fff;border-radius:6px;padding:12px 20px;font-weight:700}
+.split button.red{background:var(--red);border-color:var(--red)}
+.split button.amb{background:var(--amber);color:#1b1500}
+.waves{position:absolute;right:-20px;bottom:-10px;width:420px;max-width:70%;opacity:.25}
+main{max-width:1200px;margin:0 auto;padding:28px 20px 60px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:99px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--pine);color:#fff;border-color:var(--pine)}
+.chip.p[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+.chip.w[aria-pressed="true"]{background:#1f6f8b;border-color:#1f6f8b}
+.sub{color:var(--muted);margin:2px 0 0;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.ph{height:130px;display:grid;place-items:center;font-size:54px}
+.ph.p{background:linear-gradient(135deg,#f6d9d2,#e8a898)}
+.ph.w{background:linear-gradient(135deg,#cfe6ee,#8fbfd0)}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font-size:18px;font-weight:500}
+.tag{font-size:13px;color:var(--muted)}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.price{font:700 20px Oswald,sans-serif}
+.add{background:var(--pine);color:#fff;border:0;border-radius:6px;padding:7px 12px;font-weight:600}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.note{background:var(--card);border-left:5px solid var(--amber);padding:12px 16px;margin-top:34px;border-radius:4px;color:var(--muted)}
+#drawer{position:fixed;right:0;top:0;bottom:0;width:min(360px,100%);background:var(--card);border-left:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top,0px)) 18px 18px;transform:translateX(105%);transition:transform .2s;z-index:10;display:flex;flex-direction:column}
+#drawer.open{transform:none}
+#items{flex:1;overflow:auto;margin:12px 0}
+.row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row button{border:0;background:none;color:var(--red);font-weight:700}
+.card .ph,.card h3{cursor:pointer}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:20;padding:16px}
+#modal.open{display:grid}
+.mbox{background:var(--card);border-radius:10px;max-width:440px;width:100%;overflow:hidden}
+.mbox .ph{height:200px;font-size:96px}
+.mbox .body{padding:16px 18px 18px}
+.lnk{display:inline-block;padding:9px 14px;border-radius:6px;border:2px solid var(--pine);color:var(--ink);font-weight:600;text-decoration:none}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+footer{background:var(--pine);color:#cfe2de;padding:26px 20px;text-align:center}
+@media (prefers-reduced-motion:reduce){#drawer{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">Клюй<span>.</span></div>
+  <div style="display:flex;align-items:center;gap:18px"><nav><a href="#catalog">Каталог</a></nav><button class="cartbtn" id="cartbtn">Кошик: <span id="cnt">0</span></button></div>
+</header>
+
+<section class="hero">
+  <h1>Снасті на хижака та на мирну рибу</h1>
+  <p>Від ультралайту на окуня до коропових бойлів. Обери рибу — побачиш усе, що на неї потрібно.</p>
+  <div class="split">
+    <button class="red" onclick="setGroup('p')">Хижа риба</button>
+    <button class="amb" onclick="setGroup('w')">Біла риба</button>
+  </div>
+  <svg class="waves" viewBox="0 0 400 120" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M0 30q50-30 100 0t100 0 100 0 100 0"/><path d="M0 65q50-30 100 0t100 0 100 0 100 0"/><path d="M0 100q50-30 100 0t100 0 100 0 100 0"/></svg>
+</section>
+
+<main id="catalog">
+  <h2>Каталог</h2>
+  <div class="bar" id="groups" role="group" aria-label="Тип риби"></div>
+  <div class="bar" id="fish" role="group" aria-label="Вид риби"></div>
+  <div class="bar" id="cats" role="group" aria-label="Категорія"></div>
+  <p class="sub" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <p class="note">Це демо-магазин: ціни та картинки-заглушки умовні. Свої фото і ціни додаються в список <code>PRODUCTS</code> у коді.</p>
+</main>
+
+<aside id="drawer" aria-label="Кошик">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2>Кошик</h2><button class="chip" id="close">Закрити</button></div>
+  <div id="items"></div>
+  <div class="foot"><strong>Разом:</strong><span class="price" id="total">0 ₴</span></div>
+  <button class="add" style="margin-top:12px;padding:12px" id="order">Оформити замовлення</button>
+</aside>
+
+<div id="modal" role="dialog" aria-modal="true" aria-label="Товар"><div class="mbox" id="mbox"></div></div>
+<footer>Клюй — рибальські снасті. Доставка по Україні. Тел. +380 00 000 00 00</footer>
+
+<script>
+const PRED=["Щука","Судак","Окунь","Форель","Харіус","Сом","Язь","Голавль"];
+const WHITE=["Короп","Карась","Плотва","Лящ","Густера"];
+// [назва, група p/w, категорія, риби, ціна, іконка]
+const PRODUCTS=[
+["Спінінг щучий 2.4 м, 20–60 г","p","Спінінги",["Щука","Сом","Судак"],1890,"🎣"],
+["Спінінг ультралайт 2.1 м, 1–7 г","p","Ультралайт",["Окунь","Харіус","Форель","Голавль"],1450,"🎣"],
+["Спінінг джиговий 2.7 м, 10–40 г","p","Спінінги",["Судак","Окунь","Щука"],2100,"🎣"],
+["Воблер мінноу 90 мм, плаваючий","p","Воблери",["Щука","Голавль","Язь","Форель"],185,"🐟"],
+["Воблер крэнк 50 мм, 1.5 м","p","Воблери",["Окунь","Голавль","Язь"],160,"🐟"],
+["Коливалка 18 г, срібло","p","Коливалки",["Щука","Окунь","Харіус","Форель"],95,"🥄"],
+["Мікроколивалка 3 г для ультралайту","p","Коливалки",["Форель","Харіус","Окунь"],70,"🥄"],
+["Силіконовий віброхвіст 4\", 5 шт.","p","Силікон",["Судак","Щука","Окунь"],120,"🪱"],
+["Силіконовий твістер 2\", ультралайт","p","Силікон",["Окунь","Форель","Голавль"],85,"🪱"],
+["Флюрокарбон 0.30 мм, 20 м","p","Флюрокарбон",["Щука","Судак","Сом"],310,"🧵"],
+["Флюрокарбон 0.16 мм, 30 м","p","Флюрокарбон",["Окунь","Форель","Харіус"],260,"🧵"],
+["Коропове вудлище 3.6 м, 3.5 lb","w","Коропові вудлища",["Короп","Лящ"],3200,"🎣"],
+["Фідер 3.9 м, до 120 г","w","Фідери",["Лящ","Густера","Плотва","Карась"],2450,"🎣"],
+["Котушка коропова з байтраннером 6000","w","Котушки",["Короп"],2700,"⚙️"],
+["Котушка фідерна 4000","w","Котушки",["Лящ","Плотва","Карась"],1650,"⚙️"],
+["Бойли тутті-фрутті 20 мм, 1 кг","w","Бойли",["Короп","Карась"],340,"🔴"],
+["Пелець коропова, 6 мм, 1 кг","w","Пелець",["Короп","Лящ"],190,"🟤"],
+["Род под на 3 вудлища","w","Род поди",["Короп"],2900,"🛠️"],
+["Кукурудза консервована, банка","w","Насадки",["Короп","Карась","Плотва"],60,"🌽"],
+["Горох для насадки, 0.5 кг","w","Насадки",["Короп","Плотва","Лящ"],55,"🟢"],
+["Тигровий горіх, 1 кг","w","Насадки",["Короп","Карась"],210,"🥜"]
+];
+const st={g:"all",f:"all",c:"all"},cart=[];
+const $=id=>document.getElementById(id);
+function chips(el,list,key){el.innerHTML="";list.forEach(([v,l])=>{const b=document.createElement("button");b.className="chip";b.textContent=l;b.setAttribute("aria-pressed",st[key]===v);b.onclick=()=>{st[key]=v;render()};el.appendChild(b)})}
+function setGroup(g){st.g=g;st.f="all";st.c="all";render();$("catalog").scrollIntoView()}
+function render(){
+  const g=$("groups");g.innerHTML="";
+  [["all","Усе"],["p","Хижа риба"],["w","Біла риба"]].forEach(([v,l])=>{const b=document.createElement("button");b.className="chip "+(v==="all"?"":v);b.textContent=l;b.setAttribute("aria-pressed",st.g===v);b.onclick=()=>{st.g=v;st.f="all";st.c="all";render()};g.appendChild(b)});
+  const fl=st.g==="p"?PRED:st.g==="w"?WHITE:PRED.concat(WHITE);
+  chips($("fish"),[["all","Будь-яка риба"]].concat(fl.map(x=>[x,x])),"f");
+  const cs=[...new Set(PRODUCTS.filter(p=>st.g==="all"||p[1]===st.g).map(p=>p[2]))];
+  chips($("cats"),[["all","Усі категорії"]].concat(cs.map(x=>[x,x])),"c");
+  const list=PRODUCTS.map((p,i)=>[p,i]).filter(([p])=>(st.g==="all"||p[1]===st.g)&&(st.f==="all"||p[3].includes(st.f))&&(st.c==="all"||p[2]===st.c));
+  $("count").textContent="Знайдено товарів: "+list.length;
+  $("grid").innerHTML=list.length?list.map(([p,i])=>`<article class="card"><div class="ph ${p[1]}" onclick="show(${i})">${ph(i)}</div><div class="body"><h3 onclick="show(${i})">${p[0]}</h3><div class="tag">${p[2]}: ${p[3].join(", ")}</div><div class="foot"><span class="price">${p[4]} ₴</span><button class="add" onclick="add(${i})">У кошик</button></div></div></article>`).join(""):"<p>Нічого не знайдено. Змініть фільтри.</p>";
+}
+function add(i){cart.push(i);upd()}
+function show(i){const p=PRODUCTS[i],q=encodeURIComponent("Flagman "+p[0]);
+  $("mbox").innerHTML=`<div class="ph ${p[1]}">${ph(i)}</div><div class="body"><h2>${p[0]}</h2><div class="tag">${p[2]}. Ловиться: ${p[3].join(", ")}</div><div class="price" style="font-size:26px">${p[4]} ₴</div><div class="acts"><button class="add" onclick="add(${i});closeM()">У кошик</button><a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${q}">Фото в інтернеті</a><a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/search?q=${q}+flagman.kiev.ua">Сторінка Flagman</a><label class="lnk" style="cursor:pointer">Додати своє фото<input type="file" accept="image/*" hidden onchange="upload(${i},this.files[0])"></label><button class="chip" onclick="closeM()">Закрити</button></div></div>`;
+  $("modal").classList.add("open")}
+function closeM(){$("modal").classList.remove("open")}
+let IMG={};try{IMG=JSON.parse(localStorage.getItem("kluy-img")||"{}")}catch(e){}
+const REMOTE={11:"https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRaUt9MPNR3rhQ6qCJ2nh0F_VBznca8T97vsR4iPfMpCohKRox30IWCevXXka2lJtO2vZjmuxgQpesXAqItirbp_QTR29_QhrdmRM3a1ZtRgqTipq9LjTZMGw"};
+function ph(i){const s=IMG[i]||REMOTE[i];return s?`<img src="${s}" alt="" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover" onerror="this.replaceWith(document.createTextNode(PRODUCTS[${i}][5]))">`:PRODUCTS[i][5]}
+function upload(i,f){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),s=Math.min(1,500/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);IMG[i]=c.toDataURL("image/jpeg",.8);try{localStorage.setItem("kluy-img",JSON.stringify(IMG))}catch(e){}render();show(i)};im.src=r.result};r.readAsDataURL(f)}
+$("modal").onclick=e=>{if(e.target.id==="modal")closeM()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
+function rem(k){cart.splice(k,1);upd()}
+function upd(){
+  $("cnt").textContent=cart.length;
+  $("items").innerHTML=cart.length?cart.map((i,k)=>`<div class="row"><span>${PRODUCTS[i][0]}<br><b>${PRODUCTS[i][4]} ₴</b></span><button onclick="rem(${k})" aria-label="Видалити">✕</button></div>`).join(""):"<p class='sub'>Кошик порожній. Додайте товар з каталогу.</p>";
+  $("total").textContent=cart.reduce((s,i)=>s+PRODUCTS[i][4],0)+" ₴";
+}
+$("cartbtn").onclick=()=>$("drawer").classList.add("open");
+$("close").onclick=()=>$("drawer").classList.remove("open");
+$("order").onclick=()=>{cart.length=0;upd();$("items").innerHTML="<p><b>Дякуємо!</b> Замовлення прийнято (демо).</p>"};
+render();upd();
+</script>
+</body>
+</html>
